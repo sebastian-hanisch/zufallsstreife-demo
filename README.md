@@ -1,7 +1,6 @@
 # Zufall oder Rundtour? – Streife als Irrfahrt auf Netzen – Streamlit-Demo
 
-<!-- TODO nach dem Deploy: direkt hierher den Live-Link setzen (Leerzeile davor und danach):
-**[→ Demo live ausprobieren](https://sebastianhanisch-zufallsstreife-demo.streamlit.app/)** -->
+**[→ Demo live ausprobieren](https://sebastianhanisch-zufallsstreife-demo.streamlit.app/)**
 
 Eine Demo der Reihe „Irrfahrten auf Netzen: von der Trefferzeit bis zum lokalen Schnitt“ (Bereich Graphentheorie). Ein Wächter geht auf einem Netz von Platz zu Platz, irgendwo wird eine Weile
 lang angegriffen. Die Demo vergleicht eine feste Rundtour, Zufallsketten und Ketten mit einem Schritt Gedächtnis gegen einen **blinden** und einen **informierten** Angreifer.
@@ -230,7 +229,7 @@ Häufigkeiten treffen heißt nicht schnell entdecken. Der Umlauf aus der Tabelle
 * **Claims, Verdikte, Oberfläche:** Zahlen der Befundtabellen in `tests/test_claims.py`, Verdikte als reine Funktionen an den Schwellen, AppTest (Standard, jeder Button, jedes Preset, jedes Netz mit jeder Strategie, Permalink, Grenzen), Layout, Footer, Laufzeit-Importe.
 
 * **Zusätzliche Läufe beim Bau** (nicht Teil der Tests): 3 100 Zufallsinstanzen für die Orakel-Rechenwege (400 Pfadaufzählung, 1 000 Matrixpotenzen, 500 blinde Werte, 600 periodische Wege, 300 Umläufe, 300 Umkehr-Touren) ohne Abweichung. **Gezielter Angriff auf Satz 2:** Die Suche wurde als Gegner benutzt, der den Wert **maximiert**: 9 134 Optimierungen auf 144 Netzen (alle zusammenhängenden Netze mit 2 bis 6 Plätzen, dazu die vollständigen Netze mit 7 und 8 Plätzen; gedächtnislos, ein Schritt und drei Gedächtniszustände je Platz) ohne Verletzung der Sätze 1 bis 3. Bei τ = 1 erreichte die Suche die Schranke τ/(n − 1) auf allen Größen n = 3 bis 8, bei größerem τ unterhalb von n − 1 blieb sie darunter. Eine Suche ersetzt den Beweis nicht.
-* **Testzahl:** 293 Tests.
+* **Testzahl:** 296 Tests.
 
 ## Quellen
 

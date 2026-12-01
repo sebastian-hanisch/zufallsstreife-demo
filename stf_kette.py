@@ -20,6 +20,9 @@ import stf_netze as N
 
 SCHNITT = 1e-9
 GLEICHSTAND = 1e-12
+# Nachkommastellen, auf die die blinden Mittelwerte gerundet werden. Die Gleichungssysteme liefern die letzte Stelle je nach Rechenkern des Prozessors
+# verschieden; ein Wert genau auf der Grenze zwischen zwei Anzeigen (Handnetz mit einer Tür: 23/8 = 2,875) erschiene sonst als 2,87 oder 2,88.
+STELLEN = 12
 
 
 @dataclass(frozen=True, eq=False)
@@ -193,7 +196,7 @@ def blind(s: Strategie, tau: int, gewichte=None) -> Blind:
     p_je = pi @ F
     zeit_je = np.array([float(pi @ schritte_bis(k, v)) if T[:, v].any() else np.inf for v in range(k.n)])
     w = np.full(k.n, 1.0 / k.n) if gewichte is None else np.asarray(gewichte, dtype=float)
-    return Blind(float(w @ zeit_je), float(w @ p_je), zeit_je, p_je)
+    return Blind(round(float(w @ zeit_je), STELLEN), round(float(w @ p_je), STELLEN), zeit_je, p_je)
 
 
 def besuchsanteile(s: Strategie, tau: int = 0) -> np.ndarray:

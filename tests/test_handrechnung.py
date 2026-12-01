@@ -6,6 +6,7 @@ import math
 import numpy as np
 import pytest
 
+import stf_evaluation as E
 import stf_kette as K
 import stf_netze as N
 import stf_strategien as S
@@ -58,6 +59,15 @@ def test_eine_tuer_luecken_und_blinde_zeit(hand1):
     assert W.blind_zeit_weg(UMLAUF_EINE_TUER, 6) == b(23 / 8)
     assert K.blind(S.weg_strategie(hand1, UMLAUF_EINE_TUER), 1).zeit == b(23 / 8)
     assert W.blind_zeit_weg(UMLAUF_EINE_TUER, 6) != b((8 - 1) / 2)            # nicht (L − 1)/2
+
+
+@pytest.mark.parametrize("faktor", [1 - 8e-16, 1.0, 1 + 8e-16])
+def test_eine_tuer_anzeige_haengt_nicht_an_der_letzten_stelle_des_gleichungssystems(hand1, monkeypatch, faktor):
+    # 23/8 = 2,875 liegt genau zwischen 2,87 und 2,88; je nach Rechenkern lieferte np.linalg.solve 2,875 oder 2,874999999999999 (CI-Fehler 30.11.2026)
+    echt = np.linalg.solve
+    monkeypatch.setattr(np.linalg, "solve", lambda a, c: echt(a, c) * faktor)
+    zeit = K.blind(S.weg_strategie(hand1, UMLAUF_EINE_TUER), 1).zeit
+    assert zeit == 23 / 8 and E.schritte(zeit) == "2,88"
 
 
 def test_eine_tuer_perfekt_ab_sieben(hand1):
